@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Glow Theory by Swikriti | Skincare</title>
+
+<style>
+:root {
+    --peach: #f6c9b7;
+    --coral: #bc715e;
+    --ink: #513d38;
+    --cream: #fffaf7;
+    --line: #eddcd4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fffaf7ed;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand small {
+    display: block;
+    font: 11px Arial;
+    letter-spacing: 3px;
+    text-align: center;
+    color: var(--coral);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cart-trigger,
+.primary,
+.add,
+.buy,
+.checkout {
+    border: 0;
+    border-radius: 30px;
+    background: var(--ink);
+    color: white;
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+.cart-trigger {
+    white-space: nowrap;
+}
+
+.hero {
+    min-height: 490px;
+    background:
+        radial-gradient(
+            circle at 77% 44%,
+            #f6bba5 0,
+            #fbe3d7 28%,
+            transparent 50%
+        ),
+        linear-gradient(110deg, #fff9f5, #ffe8dc);
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 65px 6%;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.eyebrow {
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font: clamp(46px, 6vw, 80px)/1.04 Georgia, serif;
+    margin: 18px 0;
+}
+
+.hero h1 em {
+    color: var(--coral);
+    font-weight: normal;
+}
+
+.hero p {
+    max-width: 470px;
+    line-height: 1.7;
+    color: #78635c;
+}
+
+.hero-art {
+    position: relative;
+    height: 340px;
+    display: grid;
+    place-items: center;
+}
+
+.orb {
+    width: 285px;
+    height: 285px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffece4, #e8a98d);
+    box-shadow: 0 35px 70px #b96d5540;
+    display: grid;
+    place-items: center;
+}
+
+.bottle {
+    width: 130px;
+    height: 205px;
+    background: linear-gradient(100deg, #fffef9, #f0c7b6);
+    border: 5px solid #fff6ef;
+    border-radius: 18px 18px 28px 28px;
+    box-shadow: 18px 24px 30px #7e4c4c40;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transform: rotate(-10deg);
+    position: relative;
+}
+
+.bottle::before {
+    content: "";
+    width: 48px;
+    height: 30px;
+    background: #b97965;
+    border-radius: 5px 5px 0 0;
+    position: absolute;
+    top: -32px;
+}
+
+.bottle b {
+    font: 24px Georgia, serif;
+}
+
+.bottle span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 5%;
+}
+
+.section-title {
+    text-align: center;
+    font: 44px Georgia, serif;
+    margin: 10px 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #927c72;
+    margin: 0 0 35px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter {
+    border: 1px solid #e5c4b7;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: var(--ink);
+}
+
+.filter.active {
+    background: var(--ink);
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #f0e3dd;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 9px 25px #ad756013;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px #ad756025;
+}
+
+.visual {
+    height: 220px;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.visual::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 40px;
+    background: #9f685022;
+    border-radius: 50%;
+    bottom: 20px;
+    filter: blur(9px);
+}
+
+.product-jar {
+    width: 92px;
+    height: 120px;
+    border-radius: 15px 15px 22px 22px;
+    background: linear-gradient(100deg, #fffefa, var(--shade));
+    border: 4px solid #ffffffa8;
+    box-shadow: 14px 17px 25px #85583e30;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+    transform: rotate(-6deg);
+}
+
+.product-jar::before {
+    content: "";
+    position: absolute;
+    width: 58px;
+    height: 20px;
+    top: -21px;
+    background: var(--cap);
+    border-radius: 5px 5px 1px 1px;
+}
+
+.product-jar strong {
+    font: 17px Georgia, serif;
+}
+
+.product-jar small {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 6px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--coral);
+}
+
+.card h3 {
+    font: 23px Georgia, serif;
+    margin: 10px 0;
+}
+
+.desc {
+    font-size: 13px;
+    color: #88766d;
+    line-height: 1.5;
+    min-height: 40px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 14px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 11px 7px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.add {
+    background: #fff0e9;
+    color: var(--ink);
+    border: 1px solid #efcbbd;
+}
+
+.buy {
+    background: var(--ink);
+    border: 1px solid var(--ink);
+}
+
+.about {
+    background: #fbe6dd;
+    text-align: center;
+    padding: 70px 10%;
+}
+
+.about h2 {
+    font: 42px Georgia, serif;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #493630;
+    color: #fff1e9;
+    font-size: 13px;
+}
+
+/* Shopping cart */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #271b1a77;
+    z-index: 9;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.drawer {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100dvh;
+    width: min(430px, 100%);
+    background: #fffaf7;
+    z-index: 10;
+    transform: translateX(101%);
+    transition: transform 0.3s;
+
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 40px #0002;
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.drawer-head h2 {
+    font: 29px Georgia, serif;
+    margin: 0;
+}
+
+.icon-btn {
+    background: none;
+    border: 0;
+    font-size: 28px;
+    color: var(--ink);
+}
+
+.cart-items {
+    padding: 18px 22px;
+    overflow: auto;
+    flex: 1;
+}
+
+.empty {
+    text-align: center;
+    color: #937d73;
+    margin-top: 70px;
+}
+
+.cart-row {
+    display: flex;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mini {
+    width: 58px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f7dfd4;
+    display: grid;
+    place-items: center;
+    font: 24px Georgia, serif;
+}
+
+.cart-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-detail b {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.cart-detail small {
+    color: #8e766a;
+}
+
+.qty {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.qty button {
+    border: 1px solid #ddc4b7;
+    background: white;
+    border-radius: 7px;
+    width: 27px;
+    height: 27px;
+}
+
+.qty .remove {
+    width: auto;
+    margin-left: auto;
+    color: #a45e50;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.cart-bottom {
+    padding: 20px 22px;
+    border-top: 1px solid var(--line);
+    background: white;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.checkout {
+    width: 100%;
+    padding: 15px;
+}
+
+.checkout:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.payment {
+    display: none;
+    text-align: center;
+    margin-top: 17px;
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
+
+.payment.show {
+    display: block;
+}
+
+.qr {
+    width: 180px;
+    height: 180px;
+    margin: 12px auto;
+    background: white;
+    padding: 8px;
+    border: 1px solid var(--line);
+}
+
+.qr img {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+.notice {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #8e6b60;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #493630;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero p {
+        margin: 0 auto 22px;
+    }
+
+    .hero-art {
+        height: 260px;
+    }
+
+    .orb {
+        width: 220px;
+        height: 220px;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 520px) {
+    nav a {
+        display: none;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .cart-trigger {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .visual {
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        Glow Theory
+        <small>BY SWIKRITI</small>
+    </div>
+
+    <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">Our Story</a>
+
+        <button class="cart-trigger" id="openCart">
+            Bag (<span id="count">0</span>)
+        </button>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div>
+            <div class="eyebrow">Your daily dose of glow</div>
+
+            <h1>
+                Skincare that<br>
+                <em>feels like sunshine.</em>
+            </h1>
+
+            <p>
+                Meet your new skincare ritual.
+                Thoughtful essentials, soft moments
+                and a little glow in every drop.
+            </p>
+
+            <a href="#shop"
+               class="primary"
+               style="display:inline-block;text-decoration:none">
+                Explore the collection &rarr;
+            </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="orb">
+                <div class="bottle">
+                    <b>Glow<br>Theory</b>
+                    <span>BY SWIKRITI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="section">
+
+        <div class="eyebrow" style="text-align:center">
+            The glow edit
+        </div>
+
+        <h2 class="section-title">
+            Your Skin, Your Ritual
+        </h2>
+
+        <p class="subtitle">
+            15 little reasons to fall in love with your routine.
+        </p>
+
+        <div class="filters" id="filters"></div>
+
+        <div class="grid" id="products"></div>
+
+    </section>
+
+    <section id="about" class="about">
+
+        <div class="eyebrow">Made for your glow</div>
+
+        <h2>Welcome to Glow Theory</h2>
+
+        <p>
+            Glow Theory by Swikriti is a skincare boutique
+            concept celebrating self-care, simplicity and
+            confidence. Discover your favourites, build your
+            ritual and let your natural glow shine.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Glow Theory by Swikriti
+    &middot; A college presentation demo
+    &middot; Prices in NPR
+</footer>
+
+<!-- Shopping cart -->
+
+<div class="overlay" id="overlay"></div>
+
+<aside
+    class="drawer"
+    id="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Shopping cart"
+    aria-hidden="true"
+>
+    <div class="drawer-head">
+
+        <h2>Your Glow Bag</h2>
+
+        <button
+            class="icon-btn"
+            id="closeCart"
+            aria-label="Close cart"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-bottom">
+
+        <div class="total-line">
+            <span>Total</span>
+            <span id="total">NPR 0</span>
+        </div>
+
+        <button class="checkout" id="checkout">
+            Buy Now &middot; View QR
+        </button>
+
+        <div class="payment" id="payment">
+
+            <b>Demo Checkout QR</b>
+
+            <div class="qr" id="qr"></div>
+
+            <p class="notice">
+                Presentation demo only.
+                This QR encodes an order summary,
+                not a real payment request.
+                No money is collected.
+            </p>
+
+        </div>
+
+    </div>
+</aside>
+
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+></div>
+
+<script>
+
+/* =========================================
+   GLOW THEORY PRODUCT DATABASE
+========================================= */
+
+const items = [
+
+    [
+        'Dew Drop Cleanser',
+        'Cleanser',
+        850,
+        'A gentle fresh start for every day.',
+        '#f6ded0',
+        '#eac4b0',
+        '#b98272'
+    ],
+
+    [
+        'Peach Cloud Toner',
+        'Toner',
+        1050,
+        'A soft splash of everyday hydration.',
+        '#f9e2dc',
+        '#f4c9c5',
+        '#b87975'
+    ],
+
+    [
+        'Sun Kiss SPF 50',
+        'Sunscreen',
+        1250,
+        'A lightweight daily sun-care essential.',
+        '#f9e7bf',
+        '#f4d8a0',
+        '#c6a269'
+    ],
+
+    [
+        'Rosewater Mist',
+        'Toner',
+        780,
+        'A refreshing pick-me-up for your routine.',
+        '#f8dce2',
+        '#f3c2d0',
+        '#bf8798'
+    ],
+
+    [
+        'Honey Glow Serum',
+        'Serum',
+        1490,
+        'A golden touch for a luminous look.',
+        '#f9e5c5',
+        '#f0d09d',
+        '#b89a67'
+    ],
+
+    [
+        'Velvet Skin Moisturiser',
+        'Moisturiser',
+        1390,
+        'Comforting moisture with a soft finish.',
+        '#efe1d8',
+        '#d9c2b7',
+        '#9d7d71'
+    ],
+
+    [
+        'Berry Bliss Lip Mask',
+        'Lip Care',
+        690,
+        'A cosy treat for soft-feeling lips.',
+        '#f5d5df',
+        '#e7afc1',
+        '#a97589'
+    ],
+
+    [
+        'Matcha Calm Mask',
+        'Mask',
+        1150,
+        'A relaxing addition to your reset ritual.',
+        '#e7ecd6',
+        '#cbd6b2',
+        '#84936b'
+    ],
+
+    [
+        'Glow Boost Vitamin C',
+        'Serum',
+        1690,
+        'A bright addition to your morning shelf.',
+        '#ffe6c8',
+        '#f4c995',
+        '#c79265'
+    ],
+
+    [
+        'Moon Milk Night Cream',
+        'Moisturiser',
+        1590,
+        'A comforting final step before bed.',
+        '#e9e3f3',
+        '#d1c5e6',
+        '#9686b3'
+    ],
+
+    [
+        'Oat Soft Cleanser',
+        'Cleanser',
+        920,
+        'A creamy cleanse for slow mornings.',
+        '#f2e7d5',
+        '#e7d3b8',
+        '#b29b7d'
+    ],
+
+    [
+        'Petal Polish Scrub',
+        'Exfoliator',
+        990,
+        'A little polish for a fresh-feeling ritual.',
+        '#f9dfe1',
+        '#efbfc7',
+        '#b77f8a'
+    ],
+
+    [
+        'Aloe Dew Gel',
+        'Moisturiser',
+        890,
+        'A cool, light layer of hydration.',
+        '#e2f0dd',
+        '#bfe0b8',
+        '#80a77c'
+    ],
+
+    [
+        'Cocoa Butter Balm',
+        'Lip Care',
+        620,
+        'A nourishing pocket-sized favourite.',
+        '#eee0d2',
+        '#d4b6a0',
+        '#9d7761'
+    ],
+
+    [
+        'Blush Clay Mask',
+        'Mask',
+        1190,
+        'A soothing self-care Sunday staple.',
+        '#f5ded7',
+        '#e9bcb0',
+        '#b78175'
+    ]
+
+].map((p, id) => ({
+
+    id: id,
+    name: p[0],
+    category: p[1],
+    price: p[2],
+    desc: p[3],
+    bg: p[4],
+    shade: p[5],
+    cap: p[6]
+
+}));
+
+/* =========================================
+   SHOPPING CART STATE
+========================================= */
+
+const cart = new Map();
+
+const $ = id => document.getElementById(id);
+
+const money = n => {
+    return 'NPR ' + n.toLocaleString('en-IN');
+};
+
+let filter = 'All';
+let lastFocus = null;
+
+/* =========================================
+   DISPLAY PRODUCTS
+========================================= */
+
+function renderProducts() {
+
+    const categories = [
+        'All',
+        ...new Set(items.map(p => p.category))
+    ];
+
+    $('filters').innerHTML = categories.map(c => `
+        <button
+            class="filter ${c === filter ? 'active' : ''}"
+            data-filter="${c}"
+        >
+            ${c}
+        </button>
+    `).join('');
+
+    $('products').innerHTML = items
+
+        .filter(p =>
+            filter === 'All' ||
+            p.category === filter
+        )
+
+        .map(p => `
+
+            <article class="card">
+
+                <div
+                    class="visual"
+                    style="
+                        --bg:${p.bg};
+                        --shade:${p.shade};
+                        --cap:${p.cap};
+                    "
+                >
+
+                    <div class="product-jar">
+                        <strong>Glow</strong>
+                        <small>THEORY</small>
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="tag">
+                        ${p.category}
+                    </div>
+
+                    <h3>${p.name}</h3>
+
+                    <p class="desc">
+                        ${p.desc}
+                    </p>
+
+                    <div class="price">
+                        ${money(p.price)}
+                    </div>
+
+                    <div class="actions">
+
+                        <button
+                            class="add"
+                            data-add="${p.id}"
+                        >
+                            + Add to Cart
+                        </button>
+
+                        <button
+                            class="buy"
+                            data-buy="${p.id}"
+                        >
+                            Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `).join('');
+}
+
+/* =========================================
+   ADD PRODUCTS TO CART
+========================================= */
+
+function add(id, buy = false) {
+
+    cart.set(
+        id,
+        (cart.get(id) || 0) + 1
+    );
+
+    renderCart();
+
+    toast(items[id].name + ' added to bag');
+
+    if (buy) {
+        openCart();
+        showPayment();
+    }
+}
+
+/* =========================================
+   CALCULATE TOTAL AND DISPLAY CART
+========================================= */
+
+function renderCart() {
+
+    let count = 0;
+    let total = 0;
+    let rows = '';
+
+    for (const [id, qty] of cart) {
+
+        const p = items[id];
+
+        count += qty;
+        total += p.price * qty;
+
+        rows += `
+
+            <div class="cart-row">
+
+                <div class="mini">✿</div>
+
+                <div class="cart-detail">
+
+                    <b>${p.name}</b>
+
+                    <small>
+                        ${money(p.price)} each
+                    </small>
+
+                    <div class="qty">
+
+                        <button
+                            data-change="${id}"
+                            data-delta="-1"
+                            aria-label="Decrease ${p.name}"
+                        >
+                            −
+                        </button>
+
+                        <span>${qty}</span>
+
+                        <button
+                            data-change="${id}"
+                            data-delta="1"
+                            aria-label="Increase ${p.name}"
+                        >
+                            +
+                        </button>
+
+                        <button
+                            class="remove"
+                            data-remove="${id}"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <b>${money(p.price * qty)}</b>
+
+            </div>
+
+        `;
+    }
+
+    $('cartItems').innerHTML = rows || `
+        <p class="empty">
+            Your bag is empty.<br>
+            Let's find your glow! ✿
+        </p>
+    `;
+
+    $('count').textContent = count;
+
+    $('total').textContent = money(total);
+
+    $('checkout').disabled = !count;
+
+    $('payment').classList.remove('show');
+}
+
+/* =========================================
+   SLIDE-OUT CART
+========================================= */
+
+function openCart() {
+
+    lastFocus = document.activeElement;
+
+    $('drawer').classList.add('open');
+
+    $('overlay').classList.add('show');
+
+    $('drawer').setAttribute(
+        'aria-hidden',
+        'false'
+    );
+
+    document.body.style.overflow = 'hidden';
+
+    $('closeCart').focus();
+}
+
+function closeCart() {
+
+    $('drawer').classList.remove('open');
+
+    $('overlay').classList.remove('show');
+
+    $('drawer').setAttribute(
+        'aria-hidden',
+        'true'
+    );
+
+    document.body.style.overflow = '';
+
+    if (lastFocus) {
+        lastFocus.focus();
+    }
+}
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+function toast(message) {
+
+    $('toast').textContent = message;
+
+    $('toast').classList.add('show');
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        $('toast').classList.remove('show');
+    }, 1800);
+}
+
+/* =========================================
+   OFFLINE QR CODE GENERATOR
+
+   QR Version 5
+   Error correction: L
+   Mask pattern: 0
+
+   This generates a demonstration QR
+   containing the order summary.
+
+   It does not collect real payments.
+========================================= */
+
+function qrMatrix(text) {
+
+    const bytes = Array.from(
+        new TextEncoder().encode(text)
+    );
+
+    const size = 37;
+    const dataCapacity = 108;
+    const eccCount = 26;
+
+    // Version 5-L byte-mode capacity: 106 bytes.
+    if (bytes.length > 106) {
+        throw new Error('Order summary too long');
+    }
+
+    let bits = [];
+
+    function push(value, length) {
+
+        for (let i = length - 1; i >= 0; i--) {
+            bits.push((value >>> i) & 1);
+        }
+    }
+
+    // Byte mode indicator.
+    push(0b0100, 4);
+
+    // Character count.
+    push(bytes.length, 8);
+
+    bytes.forEach(byte => {
+        push(byte, 8);
+    });
+
+    // Terminator.
+    const remaining = dataCapacity * 8 - bits.length;
+
+    for (let i = 0; i < Math.min(4, remaining); i++) {
+        bits.push(0);
+    }
+
+    // Align to byte boundary.
+    while (bits.length % 8 !== 0) {
+        bits.push(0);
+    }
+
+    const data = [];
+
+    for (let i = 0; i < bits.length; i += 8) {
+
+        const byte = parseInt(
+            bits.slice(i, i + 8).join(''),
+            2
+        );
+
+        data.push(byte);
+    }
+
+    // QR padding codewords.
+    while (data.length < dataCapacity) {
+
+        data.push(
+            data.length % 2 === 0
+                ? 0xec
+                : 0x11
+        );
+    }
+
+    /* Reed-Solomon error correction */
+
+    const exp = new Array(512);
+    const log = new Array(256);
+
+    let x = 1;
+
+    for (let i = 0; i < 255; i++) {
+
+        exp[i] = x;
+        log[x] = i;
+
+        x <<= 1;
+
+        if (x & 256) {
+            x ^= 0x11d;
+        }
+    }
+
+    for (let i = 255; i < 512; i++) {
+        exp[i] = exp[i - 255];
+    }
+
+    function multiply(a, b) {
+
+        if (a === 0 || b === 0) {
+            return 0;
+        }
+
+        return exp[log[a] + log[b]];
+    }
+
+    let generator = [1];
+
+    for (let i = 0; i < eccCount; i++) {
+
+        const next = new Array(
+            generator.length + 1
+        ).fill(0);
+
+        generator.forEach((value, j) => {
+
+            next[j] ^= value;
+
+            next[j + 1] ^= multiply(
+                value,
+                exp[i]
+            );
+        });
+
+        generator = next;
+    }
+
+    const remainder = new Array(
+        eccCount
+    ).fill(0);
+
+    for (const byte of data) {
+
+        const factor = byte ^ remainder[0];
+
+        remainder.shift();
+        remainder.push(0);
+
+        for (let j = 0; j < eccCount; j++) {
+
+            remainder[j] ^= multiply(
+                generator[j + 1],
+                factor
+            );
+        }
+    }
+
+    const stream = [
+        ...data,
+        ...remainder
+    ];
+
+    /* QR matrix */
+
+    const matrix = Array.from(
+        { length: size },
+        () => Array(size).fill(null)
+    );
+
+    const reserved = Array.from(
+        { length: size },
+        () => Array(size).fill(false)
+    );
+
+    function set(row, col, value) {
+
+        if (
+            row >= 0 &&
+            col >= 0 &&
+            row < size &&
+            col < size
+        ) {
+
+            matrix[row][col] = value ? 1 : 0;
+
+            reserved[row][col] = true;
+        }
+    }
+
+    /* Finder patterns */
+
+    function finder(row, col) {
+
+        for (let y = -1; y <= 7; y++) {
+
+            for (let x = -1; x <= 7; x++) {
+
+                const distance = Math.max(
+                    Math.abs(x - 3),
+                    Math.abs(y - 3)
+                );
+
+                const black =
+                    distance !== 2 &&
+                    distance !== 4 &&
+                    x >= 0 &&
+                    x <= 6 &&
+                    y >= 0 &&
+                    y <= 6;
+
+                set(
+                    row + y,
+                    col + x,
+                    black
+                );
+            }
+        }
+    }
+
+    finder(0, 0);
+    finder(0, size - 7);
+    finder(size - 7, 0);
+
+    /* Timing patterns */
+
+    for (let i = 8; i < size - 8; i++) {
+
+        set(6, i, i % 2 === 0);
+        set(i, 6, i % 2 === 0);
+    }
+
+    /* Alignment pattern for Version 5 */
+
+    for (let y = -2; y <= 2; y++) {
+
+        for (let x = -2; x <= 2; x++) {
+
+            const distance = Math.max(
+                Math.abs(x),
+                Math.abs(y)
+            );
+
+            set(
+                30 + y,
+                30 + x,
+                distance !== 1
+            );
+        }
+    }
+
+    /* Reserve format information */
+
+    for (let i = 0; i < 9; i++) {
+
+        if (i !== 6) {
+            set(8, i, 0);
+            set(i, 8, 0);
+        }
+    }
+
+    for (let i = 0; i < 8; i++) {
+
+        set(8, size - 1 - i, 0);
+        set(size - 1 - i, 8, 0);
+    }
+
+    set(size - 8, 8, 1);
+
+    /* Place encoded data */
+
+    let bit = 0;
+    let upward = true;
+
+    for (let col = size - 1; col >= 1; col -= 2) {
+
+        if (col === 6) {
+            col = 5;
+        }
+
+        for (let j = 0; j < size; j++) {
+
+            const row = upward
+                ? size - 1 - j
+                : j;
+
+            for (let k = 0; k < 2; k++) {
+
+                const currentCol = col - k;
+
+                if (!reserved[row][currentCol]) {
+
+                    let value = 0;
+
+                    if (bit < stream.length * 8) {
+
+                        value = (
+                            stream[bit >> 3] >>
+                            (7 - (bit & 7))
+                        ) & 1;
+                    }
+
+                    bit++;
+
+                    // Apply mask pattern 0.
+                    const mask = (
+                        (row + currentCol) % 2
+                    ) === 0 ? 1 : 0;
+
+                    matrix[row][currentCol] =
+                        value ^ mask;
+                }
+            }
+        }
+
+        upward = !upward;
+    }
+
+    /* Format information: Level L, Mask 0 */
+
+    const format = 0x77c4;
+
+    for (let i = 0; i <= 5; i++) {
+        set(8, i, (format >> i) & 1);
+    }
+
+    set(8, 7, (format >> 6) & 1);
+    set(8, 8, (format >> 7) & 1);
+    set(7, 8, (format >> 8) & 1);
+
+    for (let i = 9; i < 15; i++) {
+        set(14 - i, 8, (format >> i) & 1);
+    }
+
+    for (let i = 0; i < 8; i++) {
+        set(size - 1 - i, 8, (format >> i) & 1);
+    }
+
+    for (let i = 8; i < 15; i++) {
+        set(
+            8,
+            size - 15 + i,
+            (format >> i) & 1
+        );
+    }
+
+    set(size - 8, 8, 1);
+
+    return matrix;
+}
+
+/* =========================================
+   GENERATE CHECKOUT QR
+========================================= */
+
+function showPayment() {
+
+    if (!cart.size) {
+        return;
+    }
+
+    const total = [...cart].reduce(
+        (sum, [id, quantity]) => {
+            return sum + items[id].price * quantity;
+        },
+        0
+    );
+
+    const orderDetails = [...cart]
+        .map(([id, quantity]) => {
+            return (id + 1) + 'x' + quantity;
+        })
+        .join(',');
+
+    const summary =
+        'GLOW THEORY DEMO | NPR ' +
+        total +
+        ' | ' +
+        orderDetails;
+
+    try {
+
+        const matrix = qrMatrix(summary);
+
+        const size = matrix.length;
+        const quiet = 4;
+        const scale = 4;
+
+        const canvas = document.createElement(
+            'canvas'
+        );
+
+        canvas.width =
+            canvas.height =
+            (size + quiet * 2) * scale;
+
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        ctx.fillStyle = '#2d2421';
+
+        matrix.forEach((row, y) => {
+
+            row.forEach((value, x) => {
+
+                if (value) {
+
+                    ctx.fillRect(
+                        (x + quiet) * scale,
+                        (y + quiet) * scale,
+                        scale,
+                        scale
+                    );
+                }
+            });
+        });
+
+        const img = document.createElement('img');
+
+        img.src = canvas.toDataURL('image/png');
+
+        img.alt =
+            'QR code containing demonstration order summary';
+
+        $('qr').replaceChildren(img);
+
+        $('payment').classList.add('show');
+
+    } catch (error) {
+
+        $('qr').textContent =
+            'QR unavailable for this order size';
+
+        $('payment').classList.add('show');
+    }
+}
+
+/* =========================================
+   BUTTON EVENT LISTENERS
+========================================= */
+
+/* Product buttons */
+
+$('products').addEventListener('click', event => {
+
+    const addButton = event.target.closest(
+        '[data-add]'
+    );
+
+    const buyButton = event.target.closest(
+        '[data-buy]'
+    );
+
+    if (addButton) {
+
+        add(
+            Number(addButton.dataset.add)
+        );
+    }
+
+    if (buyButton) {
+
+        add(
+            Number(buyButton.dataset.buy),
+            true
+        );
+    }
+});
+
+/* Product category filters */
+
+$('filters').addEventListener('click', event => {
+
+    const button = event.target.closest(
+        '[data-filter]'
+    );
+
+    if (button) {
+
+        filter = button.dataset.filter;
+
+        renderProducts();
+    }
+});
+
+/* Quantity and remove buttons */
+
+$('cartItems').addEventListener('click', event => {
+
+    const changeButton = event.target.closest(
+        '[data-change]'
+    );
+
+    const removeButton = event.target.closest(
+        '[data-remove]'
+    );
+
+    if (changeButton) {
+
+        const id = Number(
+            changeButton.dataset.change
+        );
+
+        const delta = Number(
+            changeButton.dataset.delta
+        );
+
+        const quantity =
+            (cart.get(id) || 0) + delta;
+
+        if (quantity > 0) {
+
+            cart.set(id, quantity);
+
+        } else {
+
+            cart.delete(id);
+        }
+
+        renderCart();
+    }
+
+    if (removeButton) {
+
+        const id = Number(
+            removeButton.dataset.remove
+        );
+
+        cart.delete(id);
+
+        renderCart();
+    }
+});
+
+/* Open cart */
+
+$('openCart').addEventListener(
+    'click',
+    openCart
+);
+
+/* Close cart */
+
+$('closeCart').addEventListener(
+    'click',
+    closeCart
+);
+
+/* Close cart when overlay is clicked */
+
+$('overlay').addEventListener(
+    'click',
+    closeCart
+);
+
+/* Checkout button */
+
+$('checkout').addEventListener(
+    'click',
+    showPayment
+);
+
+/* Keyboard accessibility */
+
+document.addEventListener('keydown', event => {
+
+    if (
+        event.key === 'Escape' &&
+        $('drawer').classList.contains('open')
+    ) {
+
+        closeCart();
+    }
+
+    if (
+        event.key === 'Tab' &&
+        $('drawer').classList.contains('open')
+    ) {
+
+        const focusable = [
+            ...$('drawer').querySelectorAll(
+                'button:not(:disabled)'
+            )
+        ];
+
+        if (
+            event.shiftKey &&
+            document.activeElement === focusable[0]
+        ) {
+
+            event.preventDefault();
+
+            focusable[focusable.length - 1].focus();
+
+        } else if (
+            !event.shiftKey &&
+            document.activeElement ===
+            focusable[focusable.length - 1]
+        ) {
+
+            event.preventDefault();
+
+            focusable[0].focus();
+        }
+    }
+});
+
+/* =========================================
+   INITIALISE WEBSITE
+========================================= */
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
